@@ -1,0 +1,5 @@
+# Fixtures whose output currently differs from upstream defuddle 0.19.13.
+#
+# Keep this list shrinking. Each entry needs a documented reason; never add a
+# fixture just to silence a regression. Empty means full parity: every fixture
+# in test/fixtures matches test/expected.

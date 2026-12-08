@@ -1,0 +1,6 @@
+# Conformance corpus and local tooling are not part of the published package.
+test/
+tool/
+Makefile
+CONVENTIONS.md
+AGENTS.md
