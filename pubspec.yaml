@@ -3,9 +3,9 @@ description: >-
   Dart port of Defuddle: extract the main article content and metadata from web
   pages, returning clean HTML or Markdown.
 version: 0.19.13
-homepage: https://github.com/kepano/defuddle
-# TODO: replace with this port's repository before publishing.
-repository: https://github.com/kepano/defuddle
+homepage: https://github.com/huy9k/defuddle-dart
+repository: https://github.com/huy9k/defuddle-dart
+issue_tracker: https://github.com/huy9k/defuddle-dart/issues
 topics:
   - readability
   - content-extraction
