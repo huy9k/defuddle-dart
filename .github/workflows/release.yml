@@ -1,0 +1,51 @@
+name: release
+
+# Publishes to pub.dev when a version tag is pushed, e.g. v0.19.13+1.
+#
+# pub.dev OIDC trusted publishing only accepts **tag** refs, so tags are the
+# trigger. The package version always comes from `version:` in pubspec.yaml;
+# the tag is just what starts the job. Pub versions are immutable, so the
+# pubspec version must be one that is not already live.
+#
+# Set the pub.dev tag pattern to `v{{version}}` (Package -> Admin ->
+# Automated publishing) so `v0.19.13+1` matches pubspec `0.19.13+1`.
+#
+# Release:
+#   bump `version:` in pubspec.yaml + CHANGELOG
+#   git add -A && git commit -m "release X.Y.Z" && git push
+#   git tag vX.Y.Z && git push origin vX.Y.Z
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Validate (format + analyze + tests)
+        run: make handoff
+
+      - name: Fail if tag doesn't match pubspec, or version already published
+        run: |
+          VERSION=$(grep -E '^version:' pubspec.yaml | awk '{print $2}')
+          echo "Version: $VERSION (tag: ${GITHUB_REF_NAME})"
+          if [[ "${GITHUB_REF_NAME}" != "v$VERSION" ]]; then
+            echo "::error::Git tag '${GITHUB_REF_NAME}' does not match pubspec version 'v$VERSION'."
+            exit 1
+          fi
+          BODY=$(curl -fsS "https://pub.dev/api/packages/defuddle" || true)
+          if [[ "$BODY" == *"\"version\":\"$VERSION\""* ]]; then
+            echo "::error::defuddle $VERSION is already published. Bump 'version:' in pubspec.yaml before tagging."
+            exit 1
+          fi
+
+      - name: Publish to pub.dev
+        run: dart pub publish --force

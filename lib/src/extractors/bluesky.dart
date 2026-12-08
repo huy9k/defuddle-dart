@@ -59,8 +59,7 @@ class BlueskyExtractor extends BaseExtractor {
       }
     }
 
-    final postParts =
-        threadItems.map((item) => _extractPostContent(item)).toList();
+    final postParts = threadItems.map(_extractPostContent).toList();
     final postContent = postParts.join('\n<hr>\n');
 
     final comments =
@@ -362,5 +361,5 @@ class BlueskyExtractor extends BaseExtractor {
 
 extension _TextExt on Node {
   /// `.textContent()` as a non-null string.
-  String get tc => textContent() ?? '';
+  String get tc => text ?? '';
 }

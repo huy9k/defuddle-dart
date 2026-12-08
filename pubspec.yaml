@@ -2,7 +2,7 @@ name: defuddle
 description: >-
   Dart port of Defuddle: extract the main article content and metadata from web
   pages, returning clean HTML or Markdown.
-version: 0.19.13
+version: 0.19.13+1
 homepage: https://github.com/huy9k/defuddle-dart
 repository: https://github.com/huy9k/defuddle-dart
 issue_tracker: https://github.com/huy9k/defuddle-dart/issues

@@ -13,11 +13,11 @@ const String INJECTED_ATTR = 'data-defuddle-nyt';
 
 class NytimesExtractor extends BaseExtractor {
   NytimesExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  }) : super(document, url, schemaOrgData: schemaOrgData, options: options) {
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  }) {
     _preloadedData = _extractPreloadData();
 
     final data = _preloadedData;

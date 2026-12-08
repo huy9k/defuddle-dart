@@ -3,6 +3,10 @@
 All notable changes to this Dart port. It tracks the upstream JavaScript
 release named in `lib/src/version.dart`.
 
+## 0.19.13+1
+
+- Re-release with publishing metadata fixed; no behavioral changes.
+
 ## 0.19.13
 
 - Initial Dart port of `defuddle@0.19.13`

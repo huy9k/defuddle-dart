@@ -34,12 +34,11 @@ class _StoryData {
 
 class HackerNewsExtractor extends BaseExtractor {
   HackerNewsExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  })  : _mainPost = document.querySelector('.fatitem'),
-        super(document, url, schemaOrgData: schemaOrgData, options: options) {
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  }) : _mainPost = document.querySelector('.fatitem') {
     _isListingPage = _detectListingPage();
     _isCommentPage = _detectCommentPage();
     _mainComment = _isCommentPage ? _findMainComment() : null;
@@ -56,7 +55,7 @@ class HackerNewsExtractor extends BaseExtractor {
     return stories.length > 1;
   }
 
-  /// Comment pages have an "on: <story title>" link but no story title row.
+  /// Comment pages have an `"on: <story title>"` link but no story title row.
   bool _detectCommentPage() =>
       _mainPost?.querySelector('.onstory') != null &&
       _mainPost?.querySelector('.titleline') == null;

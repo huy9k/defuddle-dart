@@ -71,11 +71,9 @@ class TwitterExtractor extends BaseExtractor {
 
     // A markup change must never yield nothing: a bare post beats falling
     // through to the generic extractor, which produces unusable output.
-    if (_mainTweet == null) {
-      _mainTweet = legacy
-          ? document.querySelector('article[data-testid="tweet"]')
-          : _firstOrNull(_topLevelPosts());
-    }
+    _mainTweet ??= legacy
+        ? document.querySelector('article[data-testid="tweet"]')
+        : _firstOrNull(_topLevelPosts());
   }
 
   Element? _mainTweet;
@@ -583,5 +581,5 @@ String _isoDate(String input) {
 
 extension _TextExt on Node {
   /// `.textContent()` as a non-null string.
-  String get tc => textContent() ?? '';
+  String get tc => text ?? '';
 }

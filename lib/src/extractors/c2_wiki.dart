@@ -1,21 +1,19 @@
 /// C2 Wiki extractor. Port of `src/extractors/c2-wiki.ts`.
 library;
 
-import 'package:html/dom.dart';
-
 import '../types.dart';
 import '../utils/dom.dart';
 import 'base.dart';
 
-const String C2_API = 'https://c2.com/wiki/remodel/pages/';
+const String c2Api = 'https://c2.com/wiki/remodel/pages/';
 
 class C2WikiExtractor extends BaseExtractor {
   C2WikiExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  }) : super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  });
 
   String? _pageTitle;
   bool _pageTitleResolved = false;
@@ -37,7 +35,7 @@ class C2WikiExtractor extends BaseExtractor {
     final title = _getPageTitle();
     if (title == null) return ExtractorResult(content: '', contentHtml: '');
 
-    final response = await fetch(C2_API + title);
+    final response = await fetch(c2Api + title);
     final json = response.json();
     if (json is! Map) return ExtractorResult(content: '', contentHtml: '');
     final text = json['text'];
@@ -136,19 +134,19 @@ class C2WikiExtractor extends BaseExtractor {
           newOpenTags.any((t) => t == 'ul' || t == 'ol' || t == 'dl');
       if (inList) return (html: '', openTags: newOpenTags);
       closeToDepth(0);
-      return (html: '${prefix}<p></p>', openTags: newOpenTags);
+      return (html: '$prefix<p></p>', openTags: newOpenTags);
     }
 
     if (RegExp(r'^-----*').hasMatch(text)) {
       closeToDepth(0);
-      return (html: '${prefix}<hr>', openTags: newOpenTags);
+      return (html: '$prefix<hr>', openTags: newOpenTags);
     }
 
     final dlMatch = RegExp(r'^(\t+)(.+):\t').firstMatch(text);
     if (dlMatch != null) {
       closeToDepth(dlMatch[1]!.length, 'dl');
       return (
-        html: '${prefix}<dt>${dlMatch[2]}<dd>'
+        html: '$prefix<dt>${dlMatch[2]}<dd>'
             '${text.substring(dlMatch[0]!.length)}',
         openTags: newOpenTags,
       );
@@ -158,7 +156,7 @@ class C2WikiExtractor extends BaseExtractor {
     if (tabUlMatch != null) {
       closeToDepth(tabUlMatch[1]!.length, 'ul');
       return (
-        html: '${prefix}<li>${text.substring(tabUlMatch[0]!.length)}',
+        html: '$prefix<li>${text.substring(tabUlMatch[0]!.length)}',
         openTags: newOpenTags,
       );
     }
@@ -167,7 +165,7 @@ class C2WikiExtractor extends BaseExtractor {
     if (starUlMatch != null) {
       closeToDepth(starUlMatch[1]!.length, 'ul');
       return (
-        html: '${prefix}<li>${text.substring(starUlMatch[0]!.length)}',
+        html: '$prefix<li>${text.substring(starUlMatch[0]!.length)}',
         openTags: newOpenTags,
       );
     }
@@ -176,7 +174,7 @@ class C2WikiExtractor extends BaseExtractor {
     if (olMatch != null) {
       closeToDepth(olMatch[1]!.length, 'ol');
       return (
-        html: '${prefix}<li>${text.substring(olMatch[0]!.length)}',
+        html: '$prefix<li>${text.substring(olMatch[0]!.length)}',
         openTags: newOpenTags,
       );
     }

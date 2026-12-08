@@ -12,9 +12,9 @@ class DiscourseExtractor extends BaseExtractor {
   DiscourseExtractor(
     Document document,
     String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  }) : super(document, url, schemaOrgData: schemaOrgData, options: options) {
+    super.schemaOrgData,
+    super.options,
+  }) : super(document, url) {
     final generator = document
             .querySelector('meta[name="generator"]')
             ?.getAttribute('content') ??

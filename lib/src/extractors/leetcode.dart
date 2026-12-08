@@ -1,19 +1,17 @@
 /// LeetCode extractor. Port of `src/extractors/leetcode.ts`.
 library;
 
-import 'package:html/dom.dart';
-
 import '../types.dart';
 import '../utils/dom.dart';
 import 'base.dart';
 
 class LeetCodeExtractor extends BaseExtractor {
   LeetCodeExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  }) : super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  });
 
   @override
   bool canExtract() =>

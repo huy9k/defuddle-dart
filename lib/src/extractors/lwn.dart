@@ -10,11 +10,11 @@ import 'base.dart';
 
 class LwnExtractor extends BaseExtractor {
   LwnExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  }) : super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  });
 
   @override
   bool canExtract() =>

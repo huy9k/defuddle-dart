@@ -286,8 +286,8 @@ void standardizeContent(
   }
 }
 
-/// Wrap <code> elements with preformatted whitespace or explicit line breaks
-/// in a <pre> element, so they get treated as code blocks.
+/// Wrap `<code>` elements with preformatted whitespace or explicit line breaks
+/// in a `<pre>` element, so they get treated as code blocks.
 void wrapPreformattedCode(Element element, Document doc) {
   final codeElements = selectAll(element, 'code');
   for (final code in codeElements) {
@@ -678,7 +678,7 @@ const Set<String> DATA_AS_ALLOWED = {
 };
 
 /// Merge drop cap elements into their surrounding text.
-/// Sites like The Economist use <span data-caps="initial">T</span><small>HE REST</small>
+/// Sites like The Economist use `<span data-caps="initial">T</span><small>HE REST</small>`
 /// which produces "T HE REST" as text. This merges them into "THE REST".
 void standardizeDropCaps(Element element) {
   final caps = selectAll(element, 'span[data-caps="initial"]');
@@ -705,7 +705,7 @@ void standardizeDropCaps(Element element) {
   logDebug(_debug, 'Standardized drop caps:', [count]);
 }
 
-/// Convert <span data-as="<tag>"> to a real element of that tag.
+/// Convert `<span data-as="<tag>">` to a real element of that tag.
 /// Mintlify/MDX emits these when a logical paragraph contains block-level
 /// components, to sidestep HTML's content model. Must run before attribute
 /// stripping so data-as is still present.
@@ -725,8 +725,8 @@ void convertDataAsSpans(Element element, Document doc) {
   logDebug(_debug, 'Converted data-as spans:', [convertedCount]);
 }
 
-/// Convert spans styled as block-level paragraphs to <p> elements.
-/// Some sites (e.g. Grokipedia) use <span class="block ..."> with Tailwind
+/// Convert spans styled as block-level paragraphs to `<p>` elements.
+/// Some sites (e.g. Grokipedia) use `<span class="block ...">` with Tailwind
 /// to render paragraph-like blocks. These lose structure after attribute
 /// stripping and bare-span unwrapping.
 void convertBlockSpans(Element element, Document doc) {
@@ -888,7 +888,7 @@ bool hasStyleProp(Element el, String prop) {
 /// Apply fallback fill/stroke to SVG elements that have class attributes
 /// but lost their CSS-based styling. Only triggers when at least one
 /// filled shape element has a class but no fill — indicating CSS was lost.
-/// Elements inside <defs>, <clipPath>, etc. are skipped.
+/// Elements inside `<defs>`, `<clipPath>`, etc. are skipped.
 void applySvgFallbackStyles(Element svg) {
   if (selectOne(svg, 'style') != null) return;
 

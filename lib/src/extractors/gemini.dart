@@ -5,21 +5,19 @@ import 'package:html/dom.dart';
 
 import '../types.dart';
 import '../utils/dom.dart';
-import 'base.dart';
 import 'conversation.dart';
 
 class GeminiExtractor extends ConversationExtractor {
   GeminiExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  })  : _conversationContainers =
-            document.querySelectorAll('div.conversation-container'),
-        super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  }) : _conversationContainers =
+            document.querySelectorAll('div.conversation-container');
 
   final List<Element> _conversationContainers;
-  List<Footnote> _footnotes = [];
+  final List<Footnote> _footnotes = [];
   int? _messageCount;
 
   @override

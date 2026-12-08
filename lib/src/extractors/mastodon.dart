@@ -86,8 +86,7 @@ class MastodonExtractor extends BaseExtractor {
     }
 
     final mainContent = _extractPostContent(_mainPost!);
-    final threadParts =
-        threadItems.map((item) => _extractPostContent(item)).toList();
+    final threadParts = threadItems.map(_extractPostContent).toList();
     final allParts =
         [mainContent, ...threadParts].where((p) => p.isNotEmpty).toList();
     final postContent = allParts.join('\n<hr>\n');
@@ -322,5 +321,5 @@ class MastodonExtractor extends BaseExtractor {
 
 extension _TextExt on Node {
   /// `.textContent()` as a non-null string.
-  String get tc => textContent() ?? '';
+  String get tc => text ?? '';
 }

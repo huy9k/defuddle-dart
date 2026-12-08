@@ -5,17 +5,15 @@ import 'package:html/dom.dart';
 
 import '../types.dart';
 import '../utils/dom.dart';
-import 'base.dart';
 import 'conversation.dart';
 
 class GrokExtractor extends ConversationExtractor {
   GrokExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  })  : _messageBubbles = document.querySelectorAll(_messageContainerSelector),
-        super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  }) : _messageBubbles = document.querySelectorAll(_messageContainerSelector);
 
   // Note: This selector relies heavily on CSS utility classes and may break if
   // Grok's UI changes.

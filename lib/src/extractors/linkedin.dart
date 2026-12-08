@@ -34,13 +34,12 @@ void _unwrap(Element el) {
 
 class LinkedInExtractor extends BaseExtractor {
   LinkedInExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  })  : _postArticle =
-            document.querySelector('[role="article"].feed-shared-update-v2'),
-        super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  }) : _postArticle =
+            document.querySelector('[role="article"].feed-shared-update-v2');
 
   final Element? _postArticle;
 

@@ -23,13 +23,12 @@ void _unwrap(Element el) {
 
 class MediumExtractor extends BaseExtractor {
   MediumExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  })  : _article = document.querySelector('article.meteredContent') ??
-            document.querySelector('article'),
-        super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  }) : _article = document.querySelector('article.meteredContent') ??
+            document.querySelector('article');
 
   final Element? _article;
 

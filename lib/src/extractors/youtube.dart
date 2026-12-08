@@ -284,7 +284,7 @@ class YoutubeExtractor extends BaseExtractor {
             .where((value) => _isIndexOf(value, captionTracks))
             .map((index) => captionTracks[(index as num).toInt()])
             .toList();
-    Object? asrTrack = _firstOrNull(associatedTracks.where(isAsr)) ??
+    final Object? asrTrack = _firstOrNull(associatedTracks.where(isAsr)) ??
         _firstOrNull(captionTracks.where(isAsr));
     final base = _languageBase(_s(_at(asrTrack, 'languageCode')));
     if (base.isEmpty) return null;
@@ -620,13 +620,15 @@ class YoutubeExtractor extends BaseExtractor {
 
     final metaName = authorRoot.querySelector('meta[itemprop="name"]');
     final metaContent = metaName?.getAttribute('content');
-    if (metaContent != null && metaContent.isNotEmpty)
+    if (metaContent != null && metaContent.isNotEmpty) {
       return metaContent.trim();
+    }
 
     final linkName = authorRoot.querySelector('link[itemprop="name"]');
     final linkContent = linkName?.getAttribute('content');
-    if (linkContent != null && linkContent.isNotEmpty)
+    if (linkContent != null && linkContent.isNotEmpty) {
       return linkContent.trim();
+    }
 
     final text = authorRoot.querySelector('[itemprop="name"], a, span');
     return text?.tc.trim() ?? '';
@@ -983,7 +985,7 @@ class YoutubeExtractor extends BaseExtractor {
   }
 
   num? _parseTimestamp(String ts) {
-    final parts = ts.split(':').map((p) => num.tryParse(p)).toList();
+    final parts = ts.split(':').map(num.tryParse).toList();
     if (parts.any((p) => p == null)) return null;
     if (parts.length == 3) {
       return parts[0]! * 3600 + parts[1]! * 60 + parts[2]!;
@@ -1122,9 +1124,7 @@ class YoutubeExtractor extends BaseExtractor {
         currentTurn =
             _Turn(seg.start, [_Seg(seg.start, cleanText)], true, speakerIndex);
       } else {
-        if (currentTurn == null) {
-          currentTurn = _Turn(seg.start, [], false);
-        }
+        currentTurn ??= _Turn(seg.start, [], false);
         currentTurn.segments.add(_Seg(seg.start, cleanText));
       }
       prevSegText = cleanText;
@@ -1391,5 +1391,5 @@ String _firstNonEmpty(List<String> values) {
 
 extension _TextExt on Node {
   /// `.textContent()` as a non-null string.
-  String get tc => textContent() ?? '';
+  String get tc => text ?? '';
 }

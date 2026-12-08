@@ -318,7 +318,7 @@ Element keepImageLink(Element original, Element image, Element container) {
   return copy;
 }
 
-/// Creates a standard <figure> element containing images and a caption.
+/// Creates a standard `<figure>` element containing images and a caption.
 Element createFigureWithCaption(
     List<Element> images, Element captionElement, Document doc) {
   final figure = doc.createElement('figure');
@@ -426,7 +426,7 @@ bool isImageElement(Element element) {
       tagName == 'source';
 }
 
-/// Find the content images in a container, in document order. A <picture>
+/// Find the content images in a container, in document order. A `<picture>`
 /// counts as one image, and placeholders are skipped.
 List<Element> findMainImages(Element element) {
   if (isImageElement(element)) {

@@ -55,9 +55,9 @@ class SubstackExtractor extends BaseExtractor {
   SubstackExtractor(
     Document document,
     String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  }) : super(document, url, schemaOrgData: schemaOrgData, options: options) {
+    super.schemaOrgData,
+    super.options,
+  }) : super(document, url) {
     // Check for rendered post body first (browser/extension context, after React
     // hydration).
     if (document.querySelector('div.body.markup') != null) {
@@ -288,8 +288,9 @@ class SubstackExtractor extends BaseExtractor {
     if (_noteImage == null) return '';
 
     final ogImage = _metaContent('og:image');
-    if (ogImage.isNotEmpty)
+    if (ogImage.isNotEmpty) {
       return '<img src="${escapeHtml(ogImage)}" alt="" />';
+    }
 
     final img = _noteImage!.querySelector('img');
     if (img == null) return '';

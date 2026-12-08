@@ -598,7 +598,7 @@ class Defuddle {
 
     for (var node = next(a); node != null && node != b; node = next(node)) {
       if (node.nodeType == Node.TEXT_NODE) {
-        if ((node.textContent() ?? '').trim().isNotEmpty) return false;
+        if ((node.text ?? '').trim().isNotEmpty) return false;
       }
     }
     return true;
@@ -708,7 +708,7 @@ class Defuddle {
       if (noscriptImg == null) {
         var html = noscript.innerHTML;
         if (!html.contains('<img')) {
-          html = noscript.textContent() ?? '';
+          html = noscript.text;
         }
         if (!html.contains('<img')) continue;
         final fragment = parseHTML(_doc, html);
@@ -806,7 +806,7 @@ class Defuddle {
     for (final el in root.querySelectorAll('*')) {
       if (identical(el, root)) continue;
 
-      final elText = el.textContent() ?? '';
+      final elText = el.text;
       if (!elText.contains(searchPhrase)) continue;
 
       final elWords = countWords(elText);
@@ -838,7 +838,7 @@ class Defuddle {
     Element? best;
     var bestWords = 0;
     for (final el in candidates) {
-      final words = countWords(el.textContent() ?? '');
+      final words = countWords(el.text);
       if (words > bestWords) {
         best = el;
         bestWords = words;
@@ -1424,7 +1424,7 @@ class Defuddle {
     var best = top;
     for (var i = 1; i < candidates.length; i++) {
       final child = candidates[i];
-      final childWords = countWords(child.element.textContent() ?? '');
+      final childWords = countWords(child.element.text);
       if (child.selectorIndex < best.selectorIndex &&
           _containsNode(best.element, child.element) &&
           childWords > 50) {
@@ -1481,9 +1481,9 @@ class Defuddle {
 
     // If there's more text outside the best cell than inside it, tables are
     // peripheral (TOC, intro boxes, data tables) — not the main container.
-    final bestCellWords = countWords(bestCell.textContent() ?? '');
+    final bestCellWords = countWords(bestCell.text);
     final bodyRoot = doc.body ?? doc.documentElement;
-    final bodyWords = countWords(bodyRoot?.textContent() ?? '');
+    final bodyWords = countWords(bodyRoot?.text ?? '');
     if (bestCellWords * 2 < bodyWords) {
       return null;
     }
@@ -1567,7 +1567,7 @@ class Defuddle {
 
       final heading = selectOne(el, 'h1, h2, h3, h4, h5, h6');
       if (heading == null ||
-          !FOOTNOTE_SECTION_RE.hasMatch((heading.textContent() ?? '').trim())) {
+          !FOOTNOTE_SECTION_RE.hasMatch(heading.text.trim())) {
         continue;
       }
 
@@ -1752,7 +1752,7 @@ class Defuddle {
     final rcPattern = RegExp(r'\$RC\("(B:\d+)","(S:\d+)"\)');
 
     for (final script in scripts) {
-      final text = script.textContent() ?? '';
+      final text = script.text;
       if (!text.contains(r'$RC(')) continue;
       for (final match in rcPattern.allMatches(text)) {
         swaps.add((match[1]!, match[2]!));
@@ -1846,7 +1846,7 @@ class Defuddle {
     final rawSchemaItems = <Object?>[];
 
     for (final script in schemaScripts) {
-      var jsonContent = script.textContent() ?? '';
+      var jsonContent = script.text;
 
       try {
         jsonContent = jsonContent

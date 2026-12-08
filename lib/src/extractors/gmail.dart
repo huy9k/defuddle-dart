@@ -48,11 +48,11 @@ class _EmailMessage {
 // Match on them, never on visible text.
 class GmailExtractor extends BaseExtractor {
   GmailExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  }) : super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  });
 
   static const String _removeSelectors =
       // Quoted history. Every message is rendered separately, so quotes are

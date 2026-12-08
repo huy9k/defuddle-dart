@@ -3,8 +3,6 @@ library;
 
 import 'dart:convert';
 
-import 'package:html/dom.dart';
-
 import '../types.dart';
 import '../utils/bbcode.dart';
 import '../utils/dom.dart';
@@ -12,11 +10,11 @@ import 'base.dart';
 
 class BbcodeDataExtractor extends BaseExtractor {
   BbcodeDataExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  }) : super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  });
 
   Object? _eventData;
   bool _eventDataResolved = false;

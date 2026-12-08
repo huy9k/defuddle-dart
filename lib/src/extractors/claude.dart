@@ -5,18 +5,16 @@ import 'package:html/dom.dart';
 
 import '../types.dart';
 import '../utils/dom.dart';
-import 'base.dart';
 import 'conversation.dart';
 
 class ClaudeExtractor extends ConversationExtractor {
   ClaudeExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  })  : _articles = document.querySelectorAll(
-            'div[data-testid="user-message"], div[data-testid="assistant-message"], div.font-claude-response'),
-        super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  }) : _articles = document.querySelectorAll(
+            'div[data-testid="user-message"], div[data-testid="assistant-message"], div.font-claude-response');
 
   final List<Element> _articles;
 

@@ -382,5 +382,5 @@ class XArticleExtractor extends BaseExtractor {
 
 extension _TextExt on Node {
   /// `.textContent()` as a non-null string.
-  String get tc => textContent() ?? '';
+  String get tc => text ?? '';
 }

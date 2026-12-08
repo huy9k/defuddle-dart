@@ -13,11 +13,11 @@ import 'base.dart';
 /// Base class for extractors that rebuild a message thread.
 abstract class ConversationExtractor extends BaseExtractor {
   ConversationExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  }) : super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  });
 
   List<ConversationMessage> extractMessages();
 

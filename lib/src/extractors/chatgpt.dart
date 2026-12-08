@@ -5,7 +5,6 @@ import 'package:html/dom.dart';
 
 import '../types.dart';
 import '../utils/dom.dart';
-import 'base.dart';
 import 'conversation.dart';
 
 /// True if [child] is a descendant of (or equal to) [parent].
@@ -20,13 +19,12 @@ bool _isDescendant(Node parent, Node child) {
 
 class ChatGPTExtractor extends ConversationExtractor {
   ChatGPTExtractor(
-    Document document,
-    String url, {
-    Object? schemaOrgData,
-    ExtractorOptions? options,
-  })  : _turns =
-            document.querySelectorAll('[data-testid^="conversation-turn-"]'),
-        super(document, url, schemaOrgData: schemaOrgData, options: options);
+    super.document,
+    super.url, {
+    super.schemaOrgData,
+    super.options,
+  }) : _turns =
+            document.querySelectorAll('[data-testid^="conversation-turn-"]');
 
   final List<Element> _turns;
   List<Footnote> _footnotes = [];
@@ -183,7 +181,7 @@ class ChatGPTExtractor extends ConversationExtractor {
     const contentSelector = '.markdown, .whitespace-pre-wrap';
     final candidates = <Element>[
       if (matchesSafe(messageEl, contentSelector)) messageEl,
-      ...messageEl.querySelectorAll(contentSelector).toList(),
+      ...messageEl.querySelectorAll(contentSelector),
     ];
 
     return candidates

@@ -288,12 +288,12 @@ void _removeThinPrecedingSection(
   prevSib.remove();
 }
 
-/// Remove "hero header" blocks — wrappers that group a heading, a <time>, and
+/// Remove "hero header" blocks — wrappers that group a heading, a `<time>`, and
 /// typically a hero image/byline at the top of a blog post. Individual metadata
 /// elements are stripped elsewhere; this exists to delete the empty wrapper and
 /// its orphaned hero image so they don't surface as bare children of mainContent.
 ///
-/// A <time> above the content boundary is the entry point; we walk up toward
+/// A `<time>` above the content boundary is the entry point; we walk up toward
 /// the largest ancestor that still has little prose (contains h1 + time but
 /// < 30 non-metadata words).
 void _removeHeroHeader(Element mainContent, Element? contentStart, bool debug,

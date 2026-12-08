@@ -417,7 +417,7 @@ final RegExp _responsiveShowRe = RegExp(
 
 /// True when a class string contains responsive Tailwind show utilities.
 bool hasResponsiveShowClass(String className) =>
-    className.split(RegExp(r'\s+')).any((t) => _responsiveShowRe.hasMatch(t));
+    className.split(RegExp(r'\s+')).any(_responsiveShowRe.hasMatch);
 
 final RegExp _dangerousWhitespaceRe = RegExp(r'[\s\u0000-\u001F]+');
 
